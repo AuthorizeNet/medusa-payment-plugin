@@ -39,6 +39,11 @@ export interface Options {
   api_login_id: string;
   transaction_key: string;
   capture?: boolean;
+  environment?: string;
+  /**
+   * @deprecated Typo preserved for backward compatibility. Use `environment`.
+   *             Will be removed in a future major version.
+   */
   enviornment?: string;
 }
 
