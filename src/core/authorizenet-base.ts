@@ -321,7 +321,12 @@ abstract class AuthorizenetBase extends AbstractPaymentProvider {
       transId: string;
       amount: number;
     };
-    console.log(paymentSessionData);
+
+    // Log redacted transaction info for debugging/monitoring (masks sensitive transId)
+    const redactedTransId = transId
+      ? transId.slice(-4).padStart(transId.length, '*')
+      : '****';
+    this.logger.info(`Payment capture initiated - Transaction: ${redactedTransId}, Amount: ${amount}`);
 
     const orderDetails = new APIContracts.OrderType();
     orderDetails.setInvoiceNumber("INV-12345");
